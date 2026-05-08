@@ -1,0 +1,39 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+      
+}
+h1{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.pantalla{
+    width: 100%;
+    height: 50px;
+    background-color: #eee;
+    text-align: right;
+    padding: 10px;
+    font-size: 18px;
+    
+}
+.calculator{
+    width: 300px;
+    height: auto;  
+    margin-top: 5vh;
+    margin-left: 40vw;
+   
+}
+
+.teclas{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    
+}
+button{
+    width: 100%;
+    height: 50px;
+    background-color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+}
