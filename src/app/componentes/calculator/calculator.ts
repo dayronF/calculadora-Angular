@@ -1,37 +1,77 @@
-import { Component, input } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-calculator',
-  imports: [],
   templateUrl: './calculator.html',
-  styleUrl: './calculator.scss',
+  styleUrls: ['./calculator.scss']
 })
-export class Calculator {
-  num7() {
-    numeros2.push(num7);
-    console.log(numeros2);
+export class CalculatorComponent {
+
+  pantalla: string    = '0';
+  expresion: string   = '';
+  recienIgual: boolean = false;
+
+
+
+  agregarNumero(numero: string): void {
+    if (this.recienIgual) {
+      this.pantalla    = numero;
+      this.expresion   = '';
+      this.recienIgual = false;
+      return;
+    }
+
+    this.pantalla = this.pantalla === '0' ? numero : this.pantalla + numero;
   }
-  num8() {
-    numeros2.push(num8);
-    console.log(numeros2);
+
+  agregarOperador(operador: string): void {
+    this.recienIgual = false;
+    this.expresion   = this.expresion + this.pantalla + ' ' + operador + ' ';
+    this.pantalla    = '0';
+  }
+
+  agregarPunto(): void {
+    if (this.pantalla.includes('.')) return;
+    this.pantalla = this.pantalla + '.';
+  }
+
+  calcular(): void {
+    if (this.expresion === '') return;
+
+    const expresionCompleta: string = this.expresion + this.pantalla;
+
+    let resultado: number = eval(expresionCompleta);
+    resultado = parseFloat(resultado.toFixed(10));
+
+    this.expresion   = expresionCompleta + ' =';
+    this.pantalla    = String(resultado);
+    this.recienIgual = true;
+  }
+
+  limpiar(): void {
+    this.pantalla    = '0';
+    this.expresion   = '';
+    this.recienIgual = false;
+  }
+
+  borrarUltimo(): void {
+    if (this.recienIgual) { this.limpiar(); return; }
+    this.pantalla = this.pantalla.length <= 1 ? '0' : this.pantalla.slice(0, -1);
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  manejarTeclado(evento: KeyboardEvent): void {
+    const t: string = evento.key;
+
+    if (t >= '0' && t <= '9')            this.agregarNumero(t);
+    else if (t === '+')                  this.agregarOperador('+');
+    else if (t === '-')                  this.agregarOperador('-');
+    else if (t === '*')                  this.agregarOperador('*');
+    else if (t === '/') { evento.preventDefault(); this.agregarOperador('/'); }
+    else if (t === '%')                  this.agregarOperador('%');
+    else if (t === '.')                  this.agregarPunto();
+    else if (t === 'Enter' || t === '=') this.calcular();
+    else if (t === 'Backspace')          this.borrarUltimo();
+    else if (t === 'Escape')             this.limpiar();
   }
 }
-
-const num1: number = 1;
-const num2: number = 2;
-const num3: number = 3;
-const num4: number = 4;
-const num5: number = 5;
-const num6: number = 6;
-const num7: number = 7;
-const num8: number = 8;
-const num9: number = 9;
-const num0: number = 0;
-const resultado: number = 0;
-
-const numeros1: number[] = [num1, num2, num3, num4, num5, num6, num7, num8, num9, num0];
-const numeros2: number[] = [];
-
-
-
-

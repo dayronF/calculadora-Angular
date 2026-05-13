@@ -1,33 +1,38 @@
 <main>
-<h1>Calculator</h1>
-<div class="calculator">
-    <div>
-        <input type="text" class="pantalla" disabled>
+    <h1>Calculadora</h1>
+
+    <div class="calculator">
+
+        <div class="pantalla-wrapper">
+            <div class="expresion">{{ expresion }}</div>
+            <input type="text" disabled [value]="pantalla" />
+        </div>
+
+        <div class="teclas">
+            <button class="delete" (click)="limpiar()">C</button>
+            <button class="operador" (click)="agregarOperador('%')">%</button>
+            <button class="operador" (click)="borrarUltimo()">⌫</button>
+            <button class="operador" (click)="agregarOperador('/')">÷</button>
+
+            <button (click)="agregarNumero('7')">7</button>
+            <button (click)="agregarNumero('8')">8</button>
+            <button (click)="agregarNumero('9')">9</button>
+            <button class="operador" (click)="agregarOperador('*')">×</button>
+
+            <button (click)="agregarNumero('4')">4</button>
+            <button (click)="agregarNumero('5')">5</button>
+            <button (click)="agregarNumero('6')">6</button>
+            <button class="operador" (click)="agregarOperador('-')">−</button>
+
+            <button (click)="agregarNumero('1')">1</button>
+            <button (click)="agregarNumero('2')">2</button>
+            <button (click)="agregarNumero('3')">3</button>
+            <button class="operador" (click)="agregarOperador('+')">+</button>
+
+            <button class="num0" (click)="agregarNumero('0')">0</button>
+            <button (click)="agregarPunto()">.</button>
+            <button class="igual" (click)="calcular()">=</button>
+        </div>
+
     </div>
-
-
-    <div class="teclas">
-        <button (click)="num7()">7</button>
-    
-        <button >9</button>
-        <button class="num8">8</button>
-        <button class="sum">+</button>
-        <button class="num4">4</button>
-        <button class="num5">5</button>
-        <button class="num6">6</button>
-        <button class="rest">-</button>
-        <button class="num1">1</button>
-        <button class="num2">2</button>
-        <button class="num3">3</button>
-        <button class="mult">*</button> 
-        <button class="delete">C</button>
-        <button class="num0">0</button>
-        <button class="div">/</button>
-        <button>=</button>
-
-
-    </div>
-
-</div>
 </main>
-
